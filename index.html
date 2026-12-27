@@ -685,7 +685,7 @@ function renderProps() {
 
       '<div class="pcard-foot">' +
         '<span>FanDuel O ' + fmtOdds(p.over_odds) + ' / U ' + fmtOdds(p.under_odds) + (p.recent_vals?.length ? ' · L5: [' + p.recent_vals.join(", ") + ']' : '') + '</span>' +
-        '<button class="add-btn ' + (added ? "added" : "") + '" onclick="toggleSlip('' + p.id + '', 'prop')">' + (added ? "✓ In Slip" : "+ Add to Slip") + '</button>' +
+        '<button class="add-btn ' + (added ? "added" : "") + '" onclick="toggleSlip(\'' + p.id + '\', \'prop\')">' + (added ? "✓ In Slip" : "+ Add to Slip") + '</button>' +
       '</div>' +
     '</div>';
   }).join("");
@@ -714,7 +714,7 @@ function renderGames() {
       '</div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
         wBadge +
-        '<button class="add-btn" onclick="jumpGame('' + g.key + '')">View ' + g.key + ' Props →</button>' +
+        '<button class="add-btn" onclick="jumpGame(\'' + g.key + '\')">View ' + g.key + ' Props →</button>' +
       '</div>' +
     '</div>';
   }).join("");
@@ -800,7 +800,7 @@ function renderATD() {
 
       '<div class="pcard-foot">' +
         '<span>' + (a.indoor ? "🏟️ DOME" : "🌤️ " + a.weather_badge) + (a.creators?.length ? " · Picked by: " + a.creators.map(c => c.creator).join(", ") : "") + '</span>' +
-        '<button class="add-btn ' + (added ? "added" : "") + '" onclick="toggleSlip('' + a.id + '', 'atd')">' + (added ? "✓ In Slip" : "+ Add to Slip") + '</button>' +
+        '<button class="add-btn ' + (added ? "added" : "") + '" onclick="toggleSlip(\'' + a.id + '\', \'atd\')">' + (added ? "✓ In Slip" : "+ Add to Slip") + '</button>' +
       '</div>' +
     '</div>';
   }).join("");
