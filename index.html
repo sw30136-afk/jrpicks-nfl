@@ -811,7 +811,7 @@ function renderCreators() {
   const c3 = DATA.atd.filter(a => a.creator_count === 3);
   document.getElementById("consensus-banner").innerHTML =
     '<div style="font-size:16px;font-weight:900;color:var(--gold);margin-bottom:6px;">🔥 Week 16 Multi-Creator Consensus TD Board (Cross-Referenced with 10k Sims)</div>' +
-    '<div style="font-size:12.5px;color:var(--text);margin-bottom:8px;"><strong>4/4 ALL-CREATOR LOCKS (TheChemistBets + Jake Venom + Kelly's Picks + Pete the Dog):</strong> ' +
+    '<div style="font-size:12.5px;color:var(--text);margin-bottom:8px;"><strong>4/4 ALL-CREATOR LOCKS (TheChemistBets + Jake Venom + Kelly\'s Picks + Pete the Dog):</strong> ' +
       c4.map(a => '<span class="pill gold" style="margin:2px;">' + esc(a.player) + ' (' + a.team + ') ' + fmtOdds(a.odds) + ' · Sim ' + a.sim_prob + '% · ' + a.grade + '</span>').join(" ") +
     '</div>' +
     '<div style="font-size:12.5px;color:var(--muted);"><strong>3/4 CREATOR CONSENSUS:</strong> ' +
