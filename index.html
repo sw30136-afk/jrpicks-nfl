@@ -519,7 +519,7 @@ const fmtSplit = s => (!s || !s.n) ? { v: "N/A", sub: "0g", cls: "" } : { v: s.h
 const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 async function init() {
-  const res = await fetch("./data.json");
+  const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
   DATA = await res.json();
   renderHeader();
   renderGameStrip();
@@ -651,7 +651,7 @@ function renderProps() {
       '<div class="pcard-top">' +
         '<div class="pinfo">' +
           '<div class="avatar-wrap">' +
-            '<img class="avatar" src="' + p.headshot + '" onerror="this.src='' + p.team_logo + ''" alt="' + esc(p.player) + '" />' +
+            '<img class="avatar" src="' + p.headshot + '" onerror="this.src=\'' + p.team_logo + '\'" alt="' + esc(p.player) + '" />' +
             '<img class="tlogo-sm" src="' + p.team_logo + '" alt="' + p.team + '" />' +
           '</div>' +
           '<div style="min-width:0">' +
@@ -772,7 +772,7 @@ function renderATD() {
       '<div class="pcard-top">' +
         '<div class="pinfo">' +
           '<div class="avatar-wrap">' +
-            '<img class="avatar" src="' + a.headshot + '" onerror="this.src='' + a.team_logo + ''" alt="' + esc(a.player) + '" />' +
+            '<img class="avatar" src="' + a.headshot + '" onerror="this.src=\'' + a.team_logo + '\'" alt="' + esc(a.player) + '" />' +
             '<img class="tlogo-sm" src="' + a.team_logo + '" />' +
           '</div>' +
           '<div style="min-width:0">' +
